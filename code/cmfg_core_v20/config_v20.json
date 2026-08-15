@@ -1,0 +1,546 @@
+{
+  "version": "20.1-scope-preserving-model-code-conformance",
+  "purpose": "Model-centered execution-time cloud-manufacturing reconfiguration testbed with matched frozen-provider-measurement/current-measurement capability contrasts, hidden exogenous state, failures, shocks, migration friction, and decomposed elastic capacity.",
+  "service_types": 3,
+  "max_providers_per_type": 4,
+  "action_size": 6,
+  "actions": {
+    "0-3": "assign/keep/migrate to candidate provider slot",
+    "4": "defer one decision epoch",
+    "5": "activate premium backup"
+  },
+  "scales": {
+    "small": {
+      "providers_per_type": 2,
+      "horizon": 150,
+      "base_arrival_rate": 0.375
+    },
+    "medium": {
+      "providers_per_type": 3,
+      "horizon": 230,
+      "base_arrival_rate": 0.375
+    },
+    "large": {
+      "providers_per_type": 4,
+      "horizon": 320,
+      "base_arrival_rate": 0.4125
+    }
+  },
+  "provider_templates": [
+    {
+      "capacity": 1.232,
+      "base_cost": 0.78,
+      "base_reliability": 0.973,
+      "stress_sensitivity": 1.18
+    },
+    {
+      "capacity": 1.456,
+      "base_cost": 0.98,
+      "base_reliability": 0.986,
+      "stress_sensitivity": 1.0
+    },
+    {
+      "capacity": 1.68,
+      "base_cost": 1.2,
+      "base_reliability": 0.995,
+      "stress_sensitivity": 0.82
+    },
+    {
+      "capacity": 1.8592,
+      "base_cost": 1.42,
+      "base_reliability": 0.998,
+      "stress_sensitivity": 0.68
+    }
+  ],
+  "demand": {
+    "work_low": 1.3,
+    "work_high": 2.8,
+    "interruptible_probability": 0.82,
+    "shock_start_fraction": [
+      0.27,
+      0.42
+    ],
+    "shock_duration_fraction": [
+      0.15,
+      0.24
+    ],
+    "shock_multiplier": [
+      1.85,
+      2.55
+    ],
+    "due_base": 12.0,
+    "due_work_factor": 2.4,
+    "due_capacity_reference": 1.35,
+    "due_jitter_low": 0.0,
+    "due_jitter_high": 5.0
+  },
+  "latent_dynamics": {
+    "health_persistence": 0.93,
+    "utilization_damage": 0.036,
+    "history_damage": 0.021,
+    "migration_in_damage": 0.018,
+    "rest_recovery": 0.026,
+    "health_noise_sd": 0.008,
+    "rate_utilization_coefficient": 0.34,
+    "rate_health_coefficient": 0.82,
+    "failure_base_hazard": 0.00015,
+    "failure_health_coefficient": 0.022,
+    "failure_utilization_coefficient": 0.0015,
+    "failure_history_coefficient": 0.001,
+    "recovery_low": 5,
+    "recovery_high": 9,
+    "recovery_health_reset": 0.82,
+    "health_nominal": 0.955,
+    "rest_utilization_threshold": 0.52,
+    "failure_probability_link": "1-exp(-intensity)",
+    "scheduled_recovery_low": 8,
+    "scheduled_recovery_high": 15,
+    "failure_catalogue_coefficient": 0.02,
+    "catalogue_reliability_interpretation": "Baseline catalogue reliability contributes a calibrated relative hazard term; it is not interpreted directly as a one-epoch survival probability.",
+    "migration_in_damage_interpretation": "Applied only to work transferred into a regular provider, not to initial assignment."
+  },
+  "observation": {
+    "workload_noise_sd": 0.045,
+    "runtime_time_noise_sd": 0.08,
+    "reliability_noise_sd": 0.025,
+    "health_proxy_noise_sd": 0.1,
+    "measurement_missing_probability": 0.08,
+    "alarm_sensitivity": 0.82,
+    "alarm_false_positive": 0.06,
+    "measurement_delay_max": 2
+  },
+  "reconfiguration": {
+    "max_migrations": 2,
+    "cooldown_epochs": 3,
+    "migration_setup_work": 0.35,
+    "migration_partial_loss_fraction": 0.12,
+    "migration_cost": 0.35,
+    "defer_cost": 0.75,
+    "max_deferrals": 1,
+    "review_interval": 3,
+    "review_base_probability": 0.1,
+    "review_trigger": "observable_only",
+    "review_utilization_threshold": 0.55,
+    "migration_loss_basis": "processed_since_current_assignment",
+    "migration_loss_interpretation": "fraction of productive work completed since the last resource assignment that must be repeated after transfer",
+    "backup_transfer_cost_mode": "activation_plus_migration",
+    "review_trigger_modes": [
+      "shared_periodic",
+      "observable_risk"
+    ],
+    "primary_review_trigger_mode": "shared_periodic"
+  },
+  "backup": {
+    "capacity": 1.35,
+    "cost": 2.3,
+    "concurrent_limit_per_type": 2,
+    "activation_cost": 0.9,
+    "activation_delay": 1,
+    "base_reliability": 0.999,
+    "initial_health": 0.98,
+    "health_nominal": 0.985,
+    "health_persistence": 0.97,
+    "utilization_damage": 0.004,
+    "rest_recovery": 0.018,
+    "health_noise_sd": 0.0025,
+    "failure_health_coefficient": 0.03,
+    "failure_utilization_coefficient": 0.002,
+    "recovery_low": 2,
+    "recovery_high": 4,
+    "recovery_health_reset": 0.96,
+    "failure_semantics": "base_reliability is one-epoch reliability at nominal health and low utilization; backup pools are high-reliability but not infallible",
+    "transfer_cost_mode": "activation_plus_migration",
+    "reservation_cost_per_epoch": 0.01,
+    "assignment_modes": [
+      "disabled",
+      "overflow_only",
+      "transfer_only",
+      "combined"
+    ],
+    "primary_assignment_mode": "disabled"
+  },
+  "objective": {
+    "execution_cost": 0.14,
+    "predicted_delay": 0.22,
+    "failure_risk": 0.24,
+    "migration": 0.1,
+    "defer": 0.14,
+    "backup": 0.3,
+    "backlog": 0.16,
+    "tardiness": 0.34,
+    "completion_credit": 0.0,
+    "terminal_unfinished_order": 2.4,
+    "terminal_remaining_work": 0.36,
+    "defer_direct": 0.35,
+    "backup_direct": 0.1,
+    "migration_direct": 0.12,
+    "normalization": "episode cumulative objective divided by a fixed deterministic ex-ante arrival reference based on the arrival horizon H_A and configured shock midpoints; never by realized or pre-sampled future arrivals",
+    "training_discount": 1.0,
+    "cost_accounting": "actual processed work cost plus migration and backup activation costs; Keep has zero reassignment cost",
+    "performance_loss": 0.0,
+    "coefficient_source": "All realized objective coefficients are stored in this configuration; no realized-score coefficient may be hard-coded in the simulator.",
+    "scientific_role": "Secondary scalarization only; primary evidence uses raw KPIs/Pareto/preference robustness.",
+    "tardiness_accounting": "incremental all-order overdue exposure including unfinished orders",
+    "normalization_reference": "deterministic ex-ante arrival reference using H_A and midpoint shock duration fraction/multiplier for each scale-scenario model; not claimed as the exact expectation after clipping"
+  },
+  "scenarios": {
+    "normal": {
+      "demand_shock": false,
+      "exogenous_failure_fraction": 0.0,
+      "hazard_multiplier": 0.65
+    },
+    "demand_shock": {
+      "demand_shock": true,
+      "exogenous_failure_fraction": 0.0,
+      "hazard_multiplier": 1.0
+    },
+    "disruption": {
+      "demand_shock": false,
+      "exogenous_failure_fraction": 0.12,
+      "hazard_multiplier": 1.0
+    },
+    "compound": {
+      "demand_shock": true,
+      "exogenous_failure_fraction": 0.15,
+      "hazard_multiplier": 1.22
+    }
+  },
+  "validation": {
+    "seeds": 12,
+    "scale": "medium",
+    "observability_levels": [
+      "low_noise",
+      "base",
+      "high_noise"
+    ]
+  },
+  "calibration_warning": "Synthetic calibrated structural testbed; not industrial-data calibration.",
+  "decision_process": {
+    "decisions_per_epoch": 3,
+    "sensitivity_values": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "focal_operation_rule": "FIFO among operations eligible at the current epoch",
+    "newly_ready_operations": "append to queue tail",
+    "proactive_reviews": "observable-only periodic review opportunities; no latent-state trigger",
+    "failure_released_operations": "append to queue tail",
+    "defer_semantics": "WAIT is available only for unassigned or failure-released operations. An assigned operation continues through an explicit current-provider KEEP action with zero waiting or reassignment charge.",
+    "idle_semantics": "an empty eligible queue advances the physical epoch without a defer penalty",
+    "waiting_mode": "unbounded_costed",
+    "model_mismatch": 0.1
+  },
+  "belief_filter": {
+    "type": "approximate Gaussian assumed-density filter",
+    "initial_mean": 0.9,
+    "initial_variance": 0.08,
+    "nominal_health": 0.955,
+    "persistence": 0.985,
+    "utilization_reference": 0.45,
+    "utilization_damage": 0.024,
+    "history_damage": 0.01,
+    "rest_recovery": 0.01,
+    "process_noise_base": 0.014,
+    "process_noise_history": 0.01,
+    "variance_min": 0.012,
+    "variance_max": 0.3,
+    "health_measurement_variance": 0.055,
+    "measurement_age_variance": 0.018,
+    "reliability_measurement_variance": 0.075,
+    "alarm_threshold": 0.62,
+    "alarm_mean_shift": 0.12,
+    "alarm_variance_increment": 0.035,
+    "arrival_ewma_alpha": 0.22,
+    "shock_logistic_slope": 2.2,
+    "shock_logistic_center": 1.65,
+    "delay_handling": "fixed_lag_correction",
+    "fixed_lag_max": 2,
+    "delay_correction": "Measurement innovations are computed against the stored prediction at the measurement epoch and propagated to the current mean with persistence^delay.",
+    "arrival_ewma_interpretation": "EWMA of observed arrival counts per epoch; shock probability uses the EWMA-to-nominal-rate ratio."
+  },
+  "evaluation": {
+    "arrival_window_fraction": 0.8,
+    "clearance_window_fraction": 0.2,
+    "primary_tardiness": "mean nonnegative lateness over all arrived orders, using horizon time for unfinished orders",
+    "common_random_numbers": "hash-indexed exogenous random field shared across methods",
+    "primary_decisions_per_epoch": 3,
+    "primary_completion_metric": "completion_fraction; on-time completion is separately reported",
+    "structural_screening": "base plus 12 balanced multi-factor parameter families across 11 environment factors",
+    "primary_inference": "fixed 12 design cells; paired master seeds are the independent resampling units; cells remain fixed and equally weighted",
+    "mechanism_ablation": "One anchor vector per controller family x scale is fixed across frozen-provider-measurement, online, failure, proactive, overflow-only, transfer-only, and combined elastic-capacity capabilities.",
+    "primary_environment_seeds": 30,
+    "configuration_labels": {
+      "small": "Configuration A",
+      "medium": "Configuration B",
+      "large": "Configuration C"
+    },
+    "protocol_status": "V20 protocol frozen before fresh planning, validation and holdout generation; no episode from V16-V19 or from pre-protocol V20 development runs is used in V20 primary inference.",
+    "primary_claim": "Matched controller-conditional effects of runtime information/adaptation permissions and decomposed elastic overflow/transfer capacity; engineered static policies remain external benchmarks.",
+    "confirmatory_families": {
+      "A_static_vs_online": [
+        "cost_per_completed_work_unit",
+        "completion_fraction",
+        "average_tardiness_all_orders",
+        "on_time_fulfillment_fraction"
+      ],
+      "B_online_vs_failure": [
+        "cost_per_completed_work_unit",
+        "completion_fraction",
+        "average_tardiness_all_orders",
+        "on_time_fulfillment_fraction"
+      ],
+      "C_failure_vs_proactive": [
+        "cost_per_completed_work_unit",
+        "completion_fraction",
+        "average_tardiness_all_orders",
+        "on_time_fulfillment_fraction"
+      ],
+      "D_information": [
+        "cost_per_completed_work_unit",
+        "completion_fraction",
+        "average_tardiness_all_orders",
+        "on_time_fulfillment_fraction"
+      ],
+      "E_backup": [
+        "cost_per_completed_work_unit",
+        "completion_fraction",
+        "average_tardiness_all_orders",
+        "on_time_fulfillment_fraction"
+      ]
+    },
+    "arrival_horizon_definition": "H_A=round(arrival_window_fraction*H); arrivals are generated only for t < H_A",
+    "clearance_horizon_definition": "H_C=H-H_A; no arrivals occur for H_A <= t < H, while processing/recovery/reconfiguration continue"
+  },
+  "randomness": {
+    "scheme": "SHA-256 indexed random field",
+    "independent_streams": [
+      "initial_health",
+      "shock_plan",
+      "scheduled_failure_plan",
+      "arrivals",
+      "order_work",
+      "due_jitter",
+      "interruptibility",
+      "health_noise",
+      "failure_uniform",
+      "recovery_duration",
+      "observation_workload",
+      "observation_runtime",
+      "observation_reliability",
+      "observation_health",
+      "missingness",
+      "alarm",
+      "measurement_delay",
+      "review_uniform"
+    ],
+    "policy_invariance": "exogenous draws are addressed by seed, stream, epoch, provider/order index and are independent of call order"
+  },
+  "model_version": "v20-stage1-model-code-conformance",
+  "state_definition": {
+    "model_index": [
+      "scale",
+      "scenario_family"
+    ],
+    "physical_latent_state": [
+      "physical_epoch",
+      "decision_slot",
+      "provider_health",
+      "provider_availability",
+      "provider_recovery_timer",
+      "provider_ordered_queues",
+      "provider_workload",
+      "provider_utilization",
+      "order_and_operation_status",
+      "ready_queue",
+      "backup_pool_state",
+      "migration_deferral_and_cooldown_counters"
+    ],
+    "persistent_hidden_exogenous_state": [
+      "shock_start",
+      "shock_end",
+      "shock_multiplier",
+      "remaining_scheduled_failure_events"
+    ],
+    "information_state_separate": [
+      "observation_history",
+      "measurement_history_available_to_filter",
+      "approximate_belief_memory",
+      "controller_internal_memory"
+    ],
+    "markov_completion": "The POMDP model is indexed by scale and scenario family. Persistent shock parameters and the remaining scheduled-failure event list are hidden exogenous state. New Poisson arrivals, endogenous failures, recovery durations, observation noise, delay and missingness are generated online by the transition/observation kernels.",
+    "policy_information_boundary": "No scenario-family label, hidden shock parameter, scheduled failure event, true health (except privileged latent boundary), future random innovation, or RNG audit metadata is exposed to ordinary controllers."
+  },
+  "policy_observation": {
+    "include_experimental_scenario_label": false,
+    "scenario_family_use": "stratification_only",
+    "scale_label_use": "known installed infrastructure configuration",
+    "feature_schema_version": "v20-strict-no-scenario-no-future-state"
+  },
+  "information_experiment": {
+    "primary_review_trigger_mode": "shared_periodic",
+    "end_to_end_review_trigger_mode": "observable_risk",
+    "boundaries": [
+      "latent_state_access",
+      "approximate_belief",
+      "current_observation",
+      "no_prognostic_condition"
+    ],
+    "primary_estimand": "best observed performance within the evaluated finite policy library; policy-class dependent and not an intrinsic value of information",
+    "secondary_estimand": "End-to-end information value with the same boundary adapter governing observable-risk review timing and action selection."
+  },
+  "static_assignment": {
+    "mode": "capacity_balanced",
+    "reliability_power": 4.0,
+    "cost_power": 0.55,
+    "stress_power": 0.35,
+    "semantics": "Predeclared shares with deterministic order-id rotation; no runtime/future information."
+  },
+  "pomdp_definition": {
+    "tuple": "M_theta=(S,A,T_theta,R,Omega,O,gamma,mu0,H), theta=(scale,scenario_family); S_t=(X_t,Z_t,B_env_t)",
+    "physical_state_only": true,
+    "rng_audit_state_separate": true,
+    "persistent_episode_parameters_in_state": [
+      "shock_start",
+      "shock_end",
+      "shock_multiplier",
+      "remaining_scheduled_failure_events"
+    ],
+    "environment_observation_buffer": "B_env_t is part of augmented Markov state because delayed observation generation depends on recently generated measurement rows",
+    "controller_information_state": "I_t contains policy-retained history, arrival-rate memory, and approximate-belief moments and is separate from S_t"
+  },
+  "observation_contract": {
+    "feature_schema_version": "v20-strict-hidden-condition-boundary"
+  },
+  "validation_v20": {
+    "planning_seeds": [
+      20011,
+      20029,
+      20047,
+      20063
+    ],
+    "validation_seeds": [
+      20107,
+      20123,
+      20141,
+      20161
+    ],
+    "fresh_test_seeds": [
+      20213,
+      20219,
+      20231,
+      20233,
+      20249,
+      20261,
+      20269,
+      20287,
+      20297,
+      20309,
+      20323,
+      20327,
+      20341,
+      20347,
+      20353,
+      20357,
+      20369,
+      20389,
+      20393,
+      20407,
+      20411,
+      20431,
+      20441,
+      20443,
+      20477,
+      20479,
+      20483,
+      20507,
+      20509,
+      20521
+    ],
+    "information_test_seeds": [
+      20611,
+      20627,
+      20639,
+      20641,
+      20663,
+      20681,
+      20693,
+      20707,
+      20717,
+      20719,
+      20731,
+      20743,
+      20747,
+      20749,
+      20753,
+      20759,
+      20771,
+      20773,
+      20789,
+      20807
+    ],
+    "robustness_test_seeds": [
+      20849,
+      20857,
+      20873,
+      20887,
+      20897,
+      20903,
+      20921,
+      20929,
+      20939,
+      20947
+    ],
+    "selection_sensitivity_seeds": [
+      21001,
+      21011,
+      21013,
+      21017,
+      21019,
+      21023,
+      21031,
+      21059,
+      21061,
+      21067
+    ],
+    "latency_benchmark_seed": 21101,
+    "fresh_seed_policy": "All V20 evidence seeds are disjoint from V16-V19 and pre-protocol V20 development evidence."
+  },
+  "metric_contract_v20": {
+    "primary_endpoints": [
+      "cost_per_completed_work_unit",
+      "completion_fraction",
+      "horizon_censored_all_order_tardiness",
+      "on_time_fulfillment_fraction"
+    ],
+    "secondary_endpoints": [
+      "cost_per_arrived_order",
+      "cost_per_completed_order",
+      "cost_per_on_time_fulfilled_order",
+      "on_time_rate_completed",
+      "remaining_work_per_arrived_order",
+      "backup_initial_assignments",
+      "backup_transfers",
+      "maximum_performance_loss",
+      "recovery_time"
+    ],
+    "tardiness_definition": "Mean nonnegative lateness over all arrived orders; unfinished orders are right-censored at H and use H as evaluation time."
+  },
+  "controller_contract_v20": {
+    "families": [
+      "myopic",
+      "reliability_slack",
+      "bounded_assignment_search"
+    ],
+    "capabilities": [
+      "online_assignment",
+      "failure_recomposition",
+      "proactive_recomposition",
+      "proactive_backup"
+    ],
+    "primary_design": "same anchor parameter vector within family x scale across all capabilities",
+    "secondary_design": "separately tuned best bundle comparison"
+  },
+  "release": "v20-stage1-matched-capability-fresh-holdout"
+}

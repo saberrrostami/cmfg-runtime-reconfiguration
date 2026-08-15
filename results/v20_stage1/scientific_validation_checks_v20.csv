@@ -1,0 +1,73 @@
+check_id,description,status,detail
+V20-001,V20 version metadata,PASS,20.1-scope-preserving-model-code-conformance
+V20-002,No stale V12/V17/V18/V19 protocol strings in config,PASS,v20-stage1-model-code-conformance
+V20-003,CORE_MATCHED rows,PASS,7560
+V20-004,Thirty fresh test seeds,PASS,30
+V20-005,Twelve fixed cells,PASS,
+V20-006,Three controller families,PASS,['myopic' 'reliability_slack' 'bounded_assignment_search']
+V20-007,Seven matched capabilities,PASS,"['backup_combined' 'backup_overflow' 'backup_transfer'
+ 'failure_recomposition' 'online_assignment' 'proactive_recomposition'
+ 'static_matched']"
+V20-008,Task hashes unique,PASS,
+V20-009,All primary evidence fresh,PASS,
+V20-010,One anchor vector per family-scale,PASS,
+V20-011,Frozen-provider-measurement tasks use controller kind,PASS,
+V20-012,Engineered static stored separately,PASS,
+V20-013,Engineered static benchmark interpretation non-causal,PASS,
+V20-014,Overflow mode has zero transfers,PASS,
+V20-015,Transfer mode has zero initial assignments,PASS,
+V20-016,Combined mode contains both use types,PASS,
+V20-017,Backup decomposition table complete,PASS,
+V20-018,Backup shares sum to one,PASS,
+V20-019,Primary endpoints exact,PASS,
+V20-020,Completion not duplicated by unfinished,PASS,
+V20-021,Confirmatory rows,PASS,72
+V20-022,Holm values present,PASS,
+V20-023,Adjusted p no smaller than raw,PASS,
+V20-024,Confirmatory results finite,PASS,
+V20-025,Cell effects complete,PASS,864
+V20-026,Cell effects finite,PASS,
+V20-027,Controller consistency table exists,PASS,
+V20-028,Deterministic inference passes,PASS,
+V20-029,Information evidence secondary,PASS,
+V20-030,Robustness exploratory,PASS,
+V20-031,Robustness design labeled illustrative,PASS,
+V20-032,Selection sensitivity rows,PASS,5040
+V20-033,Selection sensitivity all fresh,PASS,
+V20-034,Selection stability summary complete,PASS,
+V20-035,Information test rows,PASS,960
+V20-036,Robustness rows,PASS,560
+V20-037,Latency rows,PASS,252
+V20-038,Latency raw call lists present,PASS,
+V20-039,Pooled-call latency table complete,PASS,
+V20-040,Latency aggregation description correct,PASS,
+V20-041,Scenario label disabled in config,PASS,
+V20-042,Scenario label absent from observe implementation,PASS,
+V20-043,Strict recursive boundary scrub implemented,PASS,
+V20-044,No pre-sampled arrival array in engine,PASS,
+V20-045,Deterministic ex-ante arrival reference used,PASS,
+V20-046,Scheduled failures are latent state,PASS,
+V20-047,Belief state separated from physical latent snapshot,PASS,
+V20-048,POMDP model index explicit,PASS,
+V20-049,Effective configuration table exists and nonempty,PASS,114
+V20-050,Effective review mode is shared_periodic,PASS,
+V20-051,Effective decisions per epoch is 3,PASS,
+V20-052,Effective model mismatch is 0.1,PASS,
+V20-053,Effective backup values match config,PASS,
+V20-054,All provenance rows fresh,PASS,
+V20-055,All provenance hashes unique,PASS,
+V20-056,Protocol hash present,PASS,
+V20-057,Full regeneration script exists,PASS,
+V20-058,Reanalysis script exists,PASS,
+V20-059,No cache directories in intended clean source,PASS,
+V20-060,All primary KPI values nonmissing,PASS,
+V20-061,Unified POMDP specification exists,PASS,
+V20-062,Simulator V&V report exists,PASS,
+V20-063,Claim-evidence matrix contains rejected boundaries,PASS,
+V20-064,Stage-2 handoff exists,PASS,
+V20-065,CITATION version is V20.2,PASS,
+V20-066,Code licence is final MIT,PASS,
+V20-067,Data licence is final CC BY 4.0,PASS,
+V20-068,Figure evidence generated,PASS,
+V20-069,Full regeneration script references only produced task sets,PASS,
+V20-070,Selected anchor report covers nine family-scale groups,PASS,

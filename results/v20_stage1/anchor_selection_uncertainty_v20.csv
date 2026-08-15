@@ -1,0 +1,16 @@
+family,scale,candidate_id,selection_frequency
+bounded_assignment_search,large,1,0.42
+bounded_assignment_search,large,3,0.58
+bounded_assignment_search,medium,3,1.0
+bounded_assignment_search,small,3,0.75
+bounded_assignment_search,small,1,0.25
+myopic,large,1,1.0
+myopic,medium,1,0.865
+myopic,medium,3,0.135
+myopic,small,1,1.0
+reliability_slack,large,3,0.755
+reliability_slack,large,0,0.245
+reliability_slack,medium,3,0.97
+reliability_slack,medium,1,0.03
+reliability_slack,small,3,0.835
+reliability_slack,small,2,0.165

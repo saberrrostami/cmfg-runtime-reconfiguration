@@ -1,0 +1,155 @@
+{
+  "bounded_assignment_search|large": {
+    "candidate_id": 3,
+    "params": {
+      "w_cost": 0.2,
+      "w_delay": 0.28,
+      "w_risk": 0.48,
+      "w_util": 0.06,
+      "w_migration": 0.5,
+      "w_future": 0.3,
+      "w_slack": 0.25,
+      "net_gain_threshold": 0.14,
+      "risk_threshold": 0.12,
+      "hysteresis": 0.12,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.14072959451167716
+  },
+  "bounded_assignment_search|medium": {
+    "candidate_id": 3,
+    "params": {
+      "w_cost": 0.2,
+      "w_delay": 0.28,
+      "w_risk": 0.48,
+      "w_util": 0.06,
+      "w_migration": 0.5,
+      "w_future": 0.3,
+      "w_slack": 0.25,
+      "net_gain_threshold": 0.14,
+      "risk_threshold": 0.12,
+      "hysteresis": 0.12,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.1329743726740093
+  },
+  "bounded_assignment_search|small": {
+    "candidate_id": 3,
+    "params": {
+      "w_cost": 0.2,
+      "w_delay": 0.28,
+      "w_risk": 0.48,
+      "w_util": 0.06,
+      "w_migration": 0.5,
+      "w_future": 0.3,
+      "w_slack": 0.25,
+      "net_gain_threshold": 0.14,
+      "risk_threshold": 0.12,
+      "hysteresis": 0.12,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.18549248064134222
+  },
+  "myopic|large": {
+    "candidate_id": 1,
+    "params": {
+      "w_cost": 0.14,
+      "w_delay": 0.42,
+      "w_risk": 0.3,
+      "w_util": 0.08,
+      "w_migration": 0.35,
+      "w_future": 0.15,
+      "w_slack": 0.25,
+      "net_gain_threshold": 0.08,
+      "risk_threshold": 0.08,
+      "hysteresis": 0.08,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.18277174185297937
+  },
+  "myopic|medium": {
+    "candidate_id": 1,
+    "params": {
+      "w_cost": 0.14,
+      "w_delay": 0.42,
+      "w_risk": 0.3,
+      "w_util": 0.08,
+      "w_migration": 0.35,
+      "w_future": 0.15,
+      "w_slack": 0.25,
+      "net_gain_threshold": 0.08,
+      "risk_threshold": 0.08,
+      "hysteresis": 0.08,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.16983677076360007
+  },
+  "myopic|small": {
+    "candidate_id": 1,
+    "params": {
+      "w_cost": 0.14,
+      "w_delay": 0.42,
+      "w_risk": 0.3,
+      "w_util": 0.08,
+      "w_migration": 0.35,
+      "w_future": 0.15,
+      "w_slack": 0.25,
+      "net_gain_threshold": 0.08,
+      "risk_threshold": 0.08,
+      "hysteresis": 0.08,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.2119070340341963
+  },
+  "reliability_slack|large": {
+    "candidate_id": 3,
+    "params": {
+      "w_cost": 0.2,
+      "w_delay": 0.28,
+      "w_risk": 0.48,
+      "w_util": 0.08,
+      "w_migration": 0.5,
+      "w_future": 0.12,
+      "w_slack": 0.42,
+      "net_gain_threshold": 0.14,
+      "risk_threshold": 0.12,
+      "hysteresis": 0.12,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.17697056985181295
+  },
+  "reliability_slack|medium": {
+    "candidate_id": 3,
+    "params": {
+      "w_cost": 0.2,
+      "w_delay": 0.28,
+      "w_risk": 0.48,
+      "w_util": 0.08,
+      "w_migration": 0.5,
+      "w_future": 0.12,
+      "w_slack": 0.42,
+      "net_gain_threshold": 0.14,
+      "risk_threshold": 0.12,
+      "hysteresis": 0.12,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.16229574863306923
+  },
+  "reliability_slack|small": {
+    "candidate_id": 3,
+    "params": {
+      "w_cost": 0.2,
+      "w_delay": 0.28,
+      "w_risk": 0.48,
+      "w_util": 0.08,
+      "w_migration": 0.5,
+      "w_future": 0.12,
+      "w_slack": 0.42,
+      "net_gain_threshold": 0.14,
+      "risk_threshold": 0.12,
+      "hysteresis": 0.12,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.20792935919970473
+  }
+}

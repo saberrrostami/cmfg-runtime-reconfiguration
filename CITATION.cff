@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the associated article and this computational reproducibility archive."
+title: "Runtime Service Reconfiguration in Cloud Manufacturing — Computational Reproducibility Archive"
+authors:
+  - family-names: "Rostami"
+    given-names: "Saber"
+  - family-names: "Mohammad Aliha"
+    given-names: "Mohammad Reza"
+  - family-names: "Rasouli"
+    given-names: "Mohammad Reza"
+  - family-names: "Barzinpour"
+    given-names: "Farnaz"
+date-released: "2026-08-15"
+license: MIT
+abstract: "Computational code, episode-level simulation evidence, task definitions, statistical analysis, verification tests, and reproducibility workflows supporting a mechanism-level study of runtime service reconfiguration in cloud manufacturing under failures, demand shocks, partial observability, migration friction, and finite backup capacity."
+keywords:
+  - cloud manufacturing
+  - service reconfiguration
+  - POMDP
+  - resource failures
+  - demand shocks
+  - reproducibility

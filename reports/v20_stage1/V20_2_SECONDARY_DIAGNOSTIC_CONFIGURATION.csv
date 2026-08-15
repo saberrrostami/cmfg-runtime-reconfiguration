@@ -1,0 +1,18 @@
+diagnostic,design_element,value,interpretation
+clearance,primary_arrival_horizon,unchanged H_A,arrival stream and cutoff fixed
+clearance,post_arrival_clearance_levels,Base; Base+0.2H; Base+0.4H,only evaluation clearance extended
+clearance,focal_cells,Small/Large x Demand shock/Compound,predefined mechanism-focused cells
+clearance,controller_families,Myopic; Reliability/slack; Bounded assignment search,same selected anchors
+clearance,policies,Online; Failure-triggered; Transfer-only,no retuning
+clearance,seeds,10 fresh diagnostic seeds,paired within cell/family/clearance
+clearance,successful_episodes,1080,all completed
+transfer,baseline,executed Transfer-only configuration,one-factor comparisons
+transfer,activation_delay,0 and 3 epochs,baseline otherwise fixed
+transfer,backup_capacity,80% and 120% of baseline,baseline otherwise fixed
+transfer,activation_cost,50% and 200% of baseline,baseline otherwise fixed
+transfer,focal_cells,Small/Large x Demand shock/Compound,same focal cells
+transfer,controller_families,Myopic; Reliability/slack; Bounded assignment search,same selected anchors
+transfer,seeds,10 robustness seeds,paired within cell/family/condition
+transfer,successful_episodes,840,all completed
+both,inference,paired effects with pointwise 95% intervals,secondary descriptive diagnostics
+both,confirmatory_status,not a new confirmatory family,no claim-scope expansion

@@ -1,0 +1,17 @@
+{
+  "all_episode_rows": 20204,
+  "machine": "x86_64",
+  "notes": "CPU-only synthetic simulation; latency measured in single-process pooled-call benchmark.",
+  "packages": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "pytest": "9.0.2",
+    "scipy": "1.17.0"
+  },
+  "platform": "Linux-6.12.13-x86_64-with-glibc2.41",
+  "primary_data_rows": 7560,
+  "processor": "",
+  "python": "3.13.5 (main, May  5 2026, 21:05:52) [GCC 14.2.0]",
+  "version": "V20"
+}

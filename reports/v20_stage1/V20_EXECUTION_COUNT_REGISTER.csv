@@ -1,0 +1,13 @@
+dataset,rows,unique_seeds,all_fresh
+CORE_MATCHED.csv,7560,30,True
+C_PLAN.csv,2304,4,True
+C_VAL.csv,1152,4,True
+I_PLAN.csv,768,4,True
+I_TEST.csv,960,20,True
+I_VAL.csv,384,4,True
+LATENCY_SINGLE_PROCESS.csv,252,1,True
+ROBUSTNESS.csv,560,10,True
+SELECTION_SENSITIVITY.csv,5040,10,True
+STATIC_TEST.csv,840,30,True
+S_PLAN.csv,240,4,True
+S_VAL.csv,144,4,True

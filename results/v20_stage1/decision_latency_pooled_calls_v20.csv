@@ -1,0 +1,22 @@
+family,capability,calls,median_ms,p95_ms,p99_ms,maximum_ms,fraction_lt_1ms,fraction_lt_5ms,fraction_lt_10ms,aggregation
+bounded_assignment_search,backup_combined,5091,0.291073,1.470464,1.5120230000000001,1.997873,0.8241995678648596,1.0,1.0,pooled individual single-process controller calls
+bounded_assignment_search,backup_overflow,5092,0.2717845,1.45700645,1.500462,2.487011,0.8529065200314219,1.0,1.0,pooled individual single-process controller calls
+bounded_assignment_search,backup_transfer,5189,0.253017,0.9019465999999999,1.4750812,1.893939,0.9718635575255348,1.0,1.0,pooled individual single-process controller calls
+bounded_assignment_search,failure_recomposition,5286,0.243292,0.878122,0.9091604999999999,2.107356,0.998675747256905,1.0,1.0,pooled individual single-process controller calls
+bounded_assignment_search,online_assignment,5505,0.239257,0.8769750000000001,0.9088577999999999,5.184587,0.9974568574023615,0.9998183469573115,1.0,pooled individual single-process controller calls
+bounded_assignment_search,proactive_recomposition,5303,0.245886,0.879567,0.9121799999999998,1.346444,0.997171412408071,1.0,1.0,pooled individual single-process controller calls
+bounded_assignment_search,static_matched,6660,0.34006650000000005,0.9738434499999999,1.0482067099999999,40.792145,0.981081081081081,0.9998498498498498,0.9998498498498498,pooled individual single-process controller calls
+myopic,backup_combined,5324,0.1958565,0.26634484999999997,0.28686799999999985,0.566594,1.0,1.0,1.0,pooled individual single-process controller calls
+myopic,backup_overflow,5390,0.19437949999999998,0.2669845,0.3043280999999979,0.533695,1.0,1.0,1.0,pooled individual single-process controller calls
+myopic,backup_transfer,5348,0.19358350000000002,0.26178114999999996,0.2856392,5.135284,0.99981301421092,0.99981301421092,1.0,pooled individual single-process controller calls
+myopic,failure_recomposition,5553,0.189732,0.263575,0.33140827999999967,3.081016,0.9990995858094723,1.0,1.0,pooled individual single-process controller calls
+myopic,online_assignment,5851,0.190684,0.263367,0.3371115,1.171554,0.9996581780892155,1.0,1.0,pooled individual single-process controller calls
+myopic,proactive_recomposition,5558,0.191445,0.26166564999999986,0.2967848300000002,0.865588,1.0,1.0,1.0,pooled individual single-process controller calls
+myopic,static_matched,7287,0.292406,0.362817,0.4405139400000001,40.630715,0.998902154521751,0.9998627693152189,0.9998627693152189,pooled individual single-process controller calls
+reliability_slack,backup_combined,5106,0.196242,0.26895250000000004,0.30420579999999947,1.205785,0.999804151978065,1.0,1.0,pooled individual single-process controller calls
+reliability_slack,backup_overflow,5097,0.195972,0.265481,0.29248228,1.248879,0.9998038061604866,1.0,1.0,pooled individual single-process controller calls
+reliability_slack,backup_transfer,5252,0.1943695,0.26127799999999995,0.29296508999999976,0.756656,1.0,1.0,1.0,pooled individual single-process controller calls
+reliability_slack,failure_recomposition,5424,0.1904185,0.2591808499999999,0.29688203,0.502859,1.0,1.0,1.0,pooled individual single-process controller calls
+reliability_slack,online_assignment,5595,0.190053,0.259531,0.29079660000000007,0.601555,1.0,1.0,1.0,pooled individual single-process controller calls
+reliability_slack,proactive_recomposition,5416,0.191205,0.26256349999999995,0.31051110000000137,1.78021,0.9996307237813885,1.0,1.0,pooled individual single-process controller calls
+reliability_slack,static_matched,7239,0.285044,0.359517,0.42280801999999995,40.257689,0.9993092968642078,0.9998618593728416,0.9998618593728416,pooled individual single-process controller calls

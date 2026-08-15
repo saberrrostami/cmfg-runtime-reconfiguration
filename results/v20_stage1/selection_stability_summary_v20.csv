@@ -1,0 +1,7 @@
+index,comparison,mean,sum,count
+0,A_static_matched_vs_online,1.0,36,36
+1,B_online_vs_failure,0.8611111111111112,31,36
+2,C_failure_vs_proactive,0.6666666666666666,24,36
+3,E1_proactive_vs_overflow,0.9166666666666666,33,36
+4,E2_proactive_vs_transfer,0.8888888888888888,32,36
+5,E3_proactive_vs_combined,0.9166666666666666,33,36

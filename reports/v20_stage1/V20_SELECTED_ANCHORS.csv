@@ -1,0 +1,10 @@
+family,scale,candidate_id,validation_loss,w_cost,w_delay,w_risk,w_util,w_migration,w_future,w_slack,net_gain_threshold,risk_threshold,hysteresis,plan_ops
+bounded_assignment_search,large,3,0.14072959451167716,0.2,0.28,0.48,0.06,0.5,0.3,0.25,0.14,0.12,0.12,3
+bounded_assignment_search,medium,3,0.1329743726740093,0.2,0.28,0.48,0.06,0.5,0.3,0.25,0.14,0.12,0.12,3
+bounded_assignment_search,small,3,0.18549248064134222,0.2,0.28,0.48,0.06,0.5,0.3,0.25,0.14,0.12,0.12,3
+myopic,large,1,0.18277174185297937,0.14,0.42,0.3,0.08,0.35,0.15,0.25,0.08,0.08,0.08,3
+myopic,medium,1,0.16983677076360007,0.14,0.42,0.3,0.08,0.35,0.15,0.25,0.08,0.08,0.08,3
+myopic,small,1,0.2119070340341963,0.14,0.42,0.3,0.08,0.35,0.15,0.25,0.08,0.08,0.08,3
+reliability_slack,large,3,0.17697056985181295,0.2,0.28,0.48,0.08,0.5,0.12,0.42,0.14,0.12,0.12,3
+reliability_slack,medium,3,0.16229574863306923,0.2,0.28,0.48,0.08,0.5,0.12,0.42,0.14,0.12,0.12,3
+reliability_slack,small,3,0.20792935919970473,0.2,0.28,0.48,0.08,0.5,0.12,0.42,0.14,0.12,0.12,3

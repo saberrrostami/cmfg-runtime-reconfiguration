@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "scope": "inference-critical confirmatory and information tables",
+  "files": [
+    "confirmatory_matched_inference_v20.csv",
+    "information_inference_v20.csv"
+  ],
+  "pythonhashseeds": [
+    "1",
+    "2",
+    "3"
+  ],
+  "runs": [
+    {
+      "PYTHONHASHSEED": "1",
+      "hashes": {
+        "confirmatory_matched_inference_v20.csv": "25520834d4cb935d86281f67d0dcea53b40745c5b026a6b73f3c3c910b936634",
+        "information_inference_v20.csv": "2aa743fa1cf5151e2cef7bd9336cf6b140022577283ef2ff791e3d1dd6b2f1c0"
+      },
+      "matches_baseline": true
+    },
+    {
+      "PYTHONHASHSEED": "2",
+      "hashes": {
+        "confirmatory_matched_inference_v20.csv": "25520834d4cb935d86281f67d0dcea53b40745c5b026a6b73f3c3c910b936634",
+        "information_inference_v20.csv": "2aa743fa1cf5151e2cef7bd9336cf6b140022577283ef2ff791e3d1dd6b2f1c0"
+      },
+      "matches_baseline": true
+    },
+    {
+      "PYTHONHASHSEED": "3",
+      "hashes": {
+        "confirmatory_matched_inference_v20.csv": "25520834d4cb935d86281f67d0dcea53b40745c5b026a6b73f3c3c910b936634",
+        "information_inference_v20.csv": "2aa743fa1cf5151e2cef7bd9336cf6b140022577283ef2ff791e3d1dd6b2f1c0"
+      },
+      "matches_baseline": true
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+[
+  [
+    "R01",
+    "small",
+    "normal",
+    {
+      "demand.due_base": 10.0
+    }
+  ],
+  [
+    "R02",
+    "small",
+    "compound",
+    {
+      "demand.shock_multiplier": [
+        1.9,
+        2.3
+      ]
+    }
+  ],
+  [
+    "R03",
+    "medium",
+    "demand_shock",
+    {
+      "demand.due_base": 9.0
+    }
+  ],
+  [
+    "R04",
+    "medium",
+    "disruption",
+    {
+      "__rec__": 1.5
+    }
+  ],
+  [
+    "R05",
+    "large",
+    "compound",
+    {
+      "latent_dynamics.failure_base_hazard": 0.0015
+    }
+  ],
+  [
+    "R06",
+    "large",
+    "normal",
+    {
+      "__cap__": 0.85
+    }
+  ],
+  [
+    "R07",
+    "medium",
+    "compound",
+    {
+      "reconfiguration.migration_setup_work": 1.0
+    }
+  ],
+  [
+    "R08",
+    "large",
+    "demand_shock",
+    {
+      "backup.activation_delay": 3,
+      "backup.activation_cost": 1.5
+    }
+  ]
+]

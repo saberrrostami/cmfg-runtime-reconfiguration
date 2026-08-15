@@ -1,0 +1,129 @@
+{
+  "version": "V20-stage1",
+  "frozen_utc": "2026-07-25T13:46:45.828347+00:00",
+  "model_estimand": "M_theta family indexed by scale and scenario; hidden exogenous schedule included in latent state",
+  "matched_chain": [
+    "static_matched",
+    "online_assignment",
+    "failure_recomposition",
+    "proactive_recomposition",
+    "backup_overflow",
+    "backup_transfer",
+    "backup_combined"
+  ],
+  "anchor_rule": "one vector per family x scale selected on planning/validation using only core capabilities and frozen across all seven capabilities",
+  "controller_families": [
+    "myopic",
+    "reliability_slack",
+    "bounded_assignment_search"
+  ],
+  "primary_endpoints": [
+    "cost_per_completed_work_unit",
+    "completion_fraction",
+    "horizon_censored_all_order_tardiness",
+    "on_time_fulfillment_fraction"
+  ],
+  "fresh_test_seeds": [
+    20213,
+    20219,
+    20231,
+    20233,
+    20249,
+    20261,
+    20269,
+    20287,
+    20297,
+    20309,
+    20323,
+    20327,
+    20341,
+    20347,
+    20353,
+    20357,
+    20369,
+    20389,
+    20393,
+    20407,
+    20411,
+    20431,
+    20441,
+    20443,
+    20477,
+    20479,
+    20483,
+    20507,
+    20509,
+    20521
+  ],
+  "planning_seeds": [
+    20011,
+    20029,
+    20047,
+    20063
+  ],
+  "validation_seeds": [
+    20107,
+    20123,
+    20141,
+    20161
+  ],
+  "cells": [
+    [
+      "small",
+      "normal"
+    ],
+    [
+      "small",
+      "demand_shock"
+    ],
+    [
+      "small",
+      "disruption"
+    ],
+    [
+      "small",
+      "compound"
+    ],
+    [
+      "medium",
+      "normal"
+    ],
+    [
+      "medium",
+      "demand_shock"
+    ],
+    [
+      "medium",
+      "disruption"
+    ],
+    [
+      "medium",
+      "compound"
+    ],
+    [
+      "large",
+      "normal"
+    ],
+    [
+      "large",
+      "demand_shock"
+    ],
+    [
+      "large",
+      "disruption"
+    ],
+    [
+      "large",
+      "compound"
+    ]
+  ],
+  "no_cached_rows": true,
+  "static_external_benchmarks": "reported separately; not interpreted as capability effects",
+  "backup_ablation": [
+    "overflow_only",
+    "transfer_only",
+    "combined"
+  ],
+  "primary_inference": "paired fresh master seeds; Holm within each contrast over 4 endpoints x 3 controller families",
+  "protocol_sha256": "c36c359d31fd88c27df56152a785d6b816d73ebbbfdd40f19c841d89be77250c"
+}

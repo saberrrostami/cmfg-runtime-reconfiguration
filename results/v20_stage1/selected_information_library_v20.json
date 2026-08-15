@@ -1,0 +1,206 @@
+{
+  "approximate_belief|large": {
+    "library_id": 3,
+    "params": {
+      "w_cost": 0.2,
+      "w_delay": 0.28,
+      "w_risk": 0.48,
+      "w_util": 0.08,
+      "w_migration": 0.5,
+      "w_future": 0.12,
+      "w_slack": 0.42,
+      "net_gain_threshold": 0.14,
+      "risk_threshold": 0.12,
+      "hysteresis": 0.12,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.127189034132729
+  },
+  "approximate_belief|medium": {
+    "library_id": 1,
+    "params": {
+      "w_cost": 0.14,
+      "w_delay": 0.42,
+      "w_risk": 0.3,
+      "w_util": 0.08,
+      "w_migration": 0.35,
+      "w_future": 0.12,
+      "w_slack": 0.42,
+      "net_gain_threshold": 0.08,
+      "risk_threshold": 0.08,
+      "hysteresis": 0.08,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.13137465207118446
+  },
+  "approximate_belief|small": {
+    "library_id": 0,
+    "params": {
+      "w_cost": 0.18,
+      "w_delay": 0.24,
+      "w_risk": 0.38,
+      "w_util": 0.08,
+      "w_migration": 0.24,
+      "w_future": 0.12,
+      "w_slack": 0.42,
+      "net_gain_threshold": 0.04,
+      "risk_threshold": 0.04,
+      "hysteresis": 0.04,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.20666916942949773
+  },
+  "current_observation|large": {
+    "library_id": 3,
+    "params": {
+      "w_cost": 0.2,
+      "w_delay": 0.28,
+      "w_risk": 0.48,
+      "w_util": 0.08,
+      "w_migration": 0.5,
+      "w_future": 0.12,
+      "w_slack": 0.42,
+      "net_gain_threshold": 0.14,
+      "risk_threshold": 0.12,
+      "hysteresis": 0.12,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.12726781030869913
+  },
+  "current_observation|medium": {
+    "library_id": 1,
+    "params": {
+      "w_cost": 0.14,
+      "w_delay": 0.42,
+      "w_risk": 0.3,
+      "w_util": 0.08,
+      "w_migration": 0.35,
+      "w_future": 0.12,
+      "w_slack": 0.42,
+      "net_gain_threshold": 0.08,
+      "risk_threshold": 0.08,
+      "hysteresis": 0.08,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.13261519087393828
+  },
+  "current_observation|small": {
+    "library_id": 3,
+    "params": {
+      "w_cost": 0.2,
+      "w_delay": 0.28,
+      "w_risk": 0.48,
+      "w_util": 0.08,
+      "w_migration": 0.5,
+      "w_future": 0.12,
+      "w_slack": 0.42,
+      "net_gain_threshold": 0.14,
+      "risk_threshold": 0.12,
+      "hysteresis": 0.12,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.21577979675899042
+  },
+  "latent_state_access|large": {
+    "library_id": 0,
+    "params": {
+      "w_cost": 0.18,
+      "w_delay": 0.24,
+      "w_risk": 0.38,
+      "w_util": 0.08,
+      "w_migration": 0.24,
+      "w_future": 0.12,
+      "w_slack": 0.42,
+      "net_gain_threshold": 0.04,
+      "risk_threshold": 0.04,
+      "hysteresis": 0.04,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.12226122687767013
+  },
+  "latent_state_access|medium": {
+    "library_id": 0,
+    "params": {
+      "w_cost": 0.18,
+      "w_delay": 0.24,
+      "w_risk": 0.38,
+      "w_util": 0.08,
+      "w_migration": 0.24,
+      "w_future": 0.12,
+      "w_slack": 0.42,
+      "net_gain_threshold": 0.04,
+      "risk_threshold": 0.04,
+      "hysteresis": 0.04,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.13045079350178235
+  },
+  "latent_state_access|small": {
+    "library_id": 3,
+    "params": {
+      "w_cost": 0.2,
+      "w_delay": 0.28,
+      "w_risk": 0.48,
+      "w_util": 0.08,
+      "w_migration": 0.5,
+      "w_future": 0.12,
+      "w_slack": 0.42,
+      "net_gain_threshold": 0.14,
+      "risk_threshold": 0.12,
+      "hysteresis": 0.12,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.20373690159858604
+  },
+  "no_prognostic_condition|large": {
+    "library_id": 1,
+    "params": {
+      "w_cost": 0.14,
+      "w_delay": 0.42,
+      "w_risk": 0.3,
+      "w_util": 0.08,
+      "w_migration": 0.35,
+      "w_future": 0.12,
+      "w_slack": 0.42,
+      "net_gain_threshold": 0.08,
+      "risk_threshold": 0.08,
+      "hysteresis": 0.08,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.1256180476677471
+  },
+  "no_prognostic_condition|medium": {
+    "library_id": 3,
+    "params": {
+      "w_cost": 0.2,
+      "w_delay": 0.28,
+      "w_risk": 0.48,
+      "w_util": 0.08,
+      "w_migration": 0.5,
+      "w_future": 0.12,
+      "w_slack": 0.42,
+      "net_gain_threshold": 0.14,
+      "risk_threshold": 0.12,
+      "hysteresis": 0.12,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.13260552711114382
+  },
+  "no_prognostic_condition|small": {
+    "library_id": 3,
+    "params": {
+      "w_cost": 0.2,
+      "w_delay": 0.28,
+      "w_risk": 0.48,
+      "w_util": 0.08,
+      "w_migration": 0.5,
+      "w_future": 0.12,
+      "w_slack": 0.42,
+      "net_gain_threshold": 0.14,
+      "risk_threshold": 0.12,
+      "hysteresis": 0.12,
+      "plan_ops": 3
+    },
+    "validation_loss": 0.20755125548869985
+  }
+}
