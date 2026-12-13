@@ -1,0 +1,8 @@
+category,count,denominator_name,denominator,percent
+initial_assignment,268802,all_available_slots,756000,35.5558201058201
+failure_recovery,37005,all_available_slots,756000,4.89484126984127
+review_keep,85266,all_available_slots,756000,11.278571428571428
+review_switch,1078,all_available_slots,756000,0.1425925925925926
+unused,363849,all_available_slots,756000,48.12817460317461
+all_three_used,86737,all_physical_epochs,252000,34.419444444444444
+review_full_with_other_demand,7166,epochs_with_a_review,58979,12.150087319215315
