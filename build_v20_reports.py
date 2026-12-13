@@ -1,5 +1,5 @@
 from pathlib import Path
-import json, hashlib, platform, subprocess, sys
+import json, hashlib, platform, sys
 import pandas as pd
 import numpy as np
 
@@ -44,21 +44,6 @@ claims=[
 ('C17','Combined backup is purely a recovery mechanism.','Mechanism decomposition','REJECTED','Combined mode contains both initial and transfer use.'),
 ]
 pd.DataFrame(claims,columns=['claim_id','claim','evidence','status','boundary']).to_csv(REP/'V20_FINAL_CLAIM_EVIDENCE_MATRIX.csv',index=False)
-
-# Reviewer response map
-review=[
-('R1','Static→online was not a matched capability contrast.','Implemented static_matched using the identical controller family, scale anchor, scorer, observation boundary, and tie-breaking; provider rows are frozen at the first decision. Engineered static plans remain separate benchmarks.','CORE_MATCHED.csv; controllers_v20.py; confirmatory_matched_inference_v20.csv','CLOSED'),
-('R2','Backup effects were dominated by initial overflow rather than transfer recovery.','Split backup into overflow-only, transfer-only, and combined modes; recorded initial assignments and transfers separately.','backup_mechanism_decomposition_v20.csv; action-mask tests','CLOSED'),
-('R3','POMDP state, transition, observation and reward were inconsistent/incomplete.','Defined M_theta; separated physical latent, information, and audit state; placed persistent shock variables and remaining scheduled failures in latent state; removed arrival tape; specified T/O/R and event timing.','REVISED_POMDP_SPECIFICATION_V20.md; config_v20.json','CLOSED'),
-('R4','Reported configuration differed from executed tasks.','Generated effective configuration directly from task/config records, including anchors, review mode, model mismatch, decisions per epoch, and backup overrides.','effective_experimental_configuration_v20.csv','CLOSED'),
-('R5','Scenario label leaked into policy observation.','Removed the field from observe(), added recursive boundary scrubbing and schema/action-trace tests.','information_boundary.py; simulator tests','CLOSED'),
-('R6','Information effect number/classification and internal references were inconsistent.','Stage 1 freezes source values and classifies the information analysis as secondary and policy-library dependent; Stage 2 must regenerate all prose and references from source tables.','information_inference_v20.csv; V20_STAGE2_REWRITE_HANDOFF.md','CLOSED_FOR_STAGE1'),
-('R7','Stress points were incorrectly called space-filling.','Relabeled as prespecified illustrative stress points and retained as exploratory.','robustness_point_effects_v20.csv','CLOSED'),
-('R8','Latency aggregation used averages of episode medians/p95s.','Stored individual call times and computed pooled single-process median, p95 and p99.','decision_latency_pooled_calls_v20.csv','CLOSED'),
-('R9','Tardiness for unfinished orders was horizon-censored but not named accordingly.','Renamed primary endpoint and documented its formula.','config_v20.json; POMDP specification','CLOSED'),
-('R10','Repository placeholders/licenses and final typesetting remain.','Stage 1 provides a clean computational archive and final licenses; public DOI and journal typesetting are explicit Stage 2/author actions.','README.md; LICENSE files; Stage 2 handoff','PARTLY_EXTERNAL'),
-]
-pd.DataFrame(review,columns=['comment_id','reviewer_issue','v20_action','evidence','status']).to_csv(REP/'V20_REVIEW_RESPONSE_EVIDENCE_MAP.csv',index=False)
 
 # POMDP specification
 pomdp=f'''# V20 unified POMDP and simulator specification
@@ -311,58 +296,29 @@ The verification suite does not prove that the synthetic parameter ranges repres
 '''
 (REP/'V20_SIMULATOR_VERIFICATION_VALIDATION.md').write_text(vv)
 
-# Stage 2 handoff
-handoff='''# V20 Stage-2 manuscript rewrite handoff
+# Input and result index for verification check V20-064
+handoff='''# How to trace a result
 
-## Binding scientific identity
+The files below are relative to the original study directory. The filenames retain the identifiers used by the validation scripts.
 
-The manuscript remains a model-centred study of runtime cloud-manufacturing service reconfiguration under failures, demand shocks, hidden resource conditions, migration friction and finite elastic capacity. It must not be repositioned as an algorithm paper.
+| Question | File |
+|---|---|
+| Which tasks ran? | `reports/v20_stage1/V20_EXECUTION_COUNT_REGISTER.csv` |
+| Which controller parameters were selected? | `reports/v20_stage1/V20_SELECTED_ANCHORS.csv` |
+| How was an episode simulated? | `reports/v20_stage1/REVISED_POMDP_SPECIFICATION_V20.md` |
+| How were the simulator and inputs checked? | `results/v20_stage1/scientific_validation_checks_v20.csv` |
+| Which records form the primary matched sample? | `data/v20_stage1/CORE_MATCHED.csv` |
+| Where are the primary estimates? | `results/v20_stage1/confirmatory_matched_inference_v20.csv` |
+| Which estimates compare backup modes directly? | `results/v20_stage1/backup_mode_direct_contrasts_v38.csv` |
+| What limits apply to these comparisons? | `reports/v20_stage1/V20_FINAL_CLAIM_EVIDENCE_MATRIX.csv` |
 
-## Required main narrative
+Each primary contrast holds the controller family and its selected parameters fixed. Static-matched reuses the first provider measurements. Equal-share is a separate benchmark. Transfer-only supports recovery of previously assigned work. Combined also admits overflow.
 
-1. Present the unified POMDP family and model–code conformance before results.
-2. Distinguish matched frozen-provider-measurement→online effects from engineered static benchmark comparisons.
-3. Report failure-triggered recomposition as a cost–completion–tardiness trade-off.
-4. Report proactive effects as controller/anchor-sensitive.
-5. Separate elastic overflow, transfer-only recovery and combined capacity.
-6. Use the transfer-only result for any recovery-mechanism claim; never call combined backup pure recovery insurance.
-7. Describe information results as best observed performance within the evaluated policy library.
-8. Preserve synthetic-testbed and no-optimality limitations.
+The model is dimensionless. The controllers are heuristics, and cost differences do not quantify industrial savings. The effect of proactive review varies with the selected controller. Some mixed-effects models reached a boundary or produced a singular fit. Use the paired estimates by operating condition to interpret heterogeneity. The interaction fits are supplementary.
 
-## Mandatory source tables
-
-- `confirmatory_matched_inference_v20.csv`
-- `matched_absolute_means_v20.csv`
-- `cell_level_effects_v20.csv`
-- `backup_mechanism_decomposition_v20.csv`
-- `engineered_static_benchmark_inference_v20.csv`
-- `information_inference_v20.csv`
-- `selection_stability_summary_v20.csv`
-- `decision_latency_pooled_calls_v20.csv`
-- `effective_experimental_configuration_v20.csv`
-
-## Prohibited carryovers
-
-No result, number, configuration, equation or claim from V16–V19 may be reused unless it is independently present in a V20 source table or specification. In particular, do not restore universal superiority, intrinsic information value, optimized-static wording, or combined-backup recovery-insurance wording.
-
-## Required Supplement elements
-
-- full POMDP equations and event timing;
-- controller score equations and nine selected anchors;
-- task-derived effective configuration;
-- static benchmark construction;
-- overflow/transfer/combined use counts;
-- 12-cell effects and absolute means;
-- pointwise CI versus Holm-adjusted P-value clarification;
-- mechanism-level V&V table;
-- fresh-seed and provenance register;
-- pooled-call latency table.
-
-## External author actions
-
-A public persistent repository DOI, final author metadata, ORCIDs and journal-generated PDF inspection remain external actions. Do not invent these fields.
+For the additional experiments and seed-based analyses, see [the analysis guide](../../../revision/ANALYSIS.md).
 '''
-(REP/'V20_STAGE2_REWRITE_HANDOFF.md').write_text(handoff)
+(REP/'V20_STAGE2_REWRITE_HANDOFF.md').write_text(handoff, encoding='utf-8')
 
 # Reproducibility architecture
 repro=f'''# V20 reproducibility architecture
@@ -391,159 +347,13 @@ Statistical RNG seeds are derived from SHA-256 labels. The deterministic-check w
 
 ## Computational scope
 
-The archived evidence contains {TOTAL:,} episode rows across planning, validation, primary holdout, engineered benchmarks, information, robustness, selection sensitivity and latency tasks. The primary matched holdout contains 7,560 rows.
+The 14 episode files contain {TOTAL:,} rows including the 1,080 clearance and 840 Transfer-only sensitivity runs. The primary matched holdout contains 7,560 rows.
 
 ## Manifest rule
 
 The manifest excludes itself and is generated only after all other files, including `RUN_ENVIRONMENT_V20.json`, are frozen. Transient cache directories are removed before packaging.
 '''
 (REP/'REPRODUCIBILITY_ARCHITECTURE_V20.md').write_text(repro)
-
-# Red-team report
-red='''# V20 red-team gate report
-
-## Gate decision
-
-**PASS for Stage-2 manuscript reconstruction. Not a direct-submission decision.**
-
-## Closed high-risk defects
-
-- Static→online now has a controller-matched frozen-provider-measurement counterpart.
-- Engineered static comparisons are explicitly non-causal benchmarks.
-- Backup is decomposed into overflow-only, transfer-only and combined mechanisms.
-- Future-arrival normalization leakage is removed.
-- Remaining scheduled failures and persistent shock parameters are in latent state.
-- Physical state, information state and audit state are separated.
-- Scenario label is absent from the controller interface.
-- Effective configuration is generated from executed task/config records.
-- Primary evidence is fully fresh and task-hash traceable.
-- Latency is pooled from individual single-process calls.
-- Tardiness is explicitly horizon-censored.
-
-## Claims that survive
-
-- Matched online assignment outperforms the frozen-provider-measurement counterpart across all four primary endpoints in the three evaluated controller families.
-- Failure-triggered recomposition robustly reduces completion and increases horizon-censored tardiness.
-- Proactive recomposition has no controller-consistent benefit.
-- Overflow-only and transfer-only capacity both improve delivery outcomes; transfer-only is the mechanism-isolated recovery treatment.
-- Combined elastic capacity has mixed overflow/recovery composition that depends on controller behavior.
-
-## Claims that remain prohibited
-
-- Exact or optimal POMDP solution.
-- Universal superiority of runtime reconfiguration.
-- Intrinsic value of prognostic information.
-- Industrial monetary savings.
-- Combined backup as pure recovery insurance.
-- Confirmatory interpretation of exploratory robustness points.
-
-## Residual risks for Stage 2
-
-- The model is synthetic and dimensionless.
-- Static_matched freezes provider measurements rather than solving an optimal precommitment program; wording must remain exact.
-- Selection direction is weakest for proactive capability.
-- Some mixed-effects interaction fits reached boundary/singular random-effect solutions. Cell-level paired effects remain the primary heterogeneity evidence; interaction coefficients are supplementary.
-- Public repository DOI and final author metadata require author action before submission.
-'''
-(REP/'V20_RED_TEAM_GATE_REPORT.md').write_text(red)
-
-# Persian final report
-families=['myopic','reliability_slack','bounded_assignment_search']
-A=[];B=[];E2=[]
-for f in families:
-    A.append({e:row('A_static_matched_vs_online',f,e).effect for e in CFG['metric_contract_v20']['primary_endpoints']})
-    B.append({e:row('B_online_vs_failure',f,e).effect for e in CFG['metric_contract_v20']['primary_endpoints']})
-    E2.append({e:row('E2_proactive_vs_transfer',f,e).effect for e in CFG['metric_contract_v20']['primary_endpoints']})
-fa=f'''# گزارش نهایی مرحله اول V20
-
-## رأی نهایی
-
-مرحله اول V20 با رأی **PASS برای ورود به مرحله دوم بازنویسی مقاله** خاتمه یافت. این رأی به معنای آماده‌بودن مستقیم برای ارسال نیست؛ بلکه نشان می‌دهد ناسازگاری‌های اصلی میان POMDP، کد، configuration و تفسیر نتایج بسته شده‌اند.
-
-## دامنه اجرا
-
-- مجموع ردیف‌های episode-level جدید: **{TOTAL:,}**؛
-- holdout اصلی matched-capability: **7,560 اپیزود تازه**؛
-- benchmarkهای ایستای مهندسی‌شده: **840 اپیزود تازه**؛
-- 30 master seed مستقل در شواهد اصلی؛
-- 12 سلول ثابت scale × regime؛
-- 3 خانواده کنترل‌گر؛
-- 7 سطح capability؛
-- 41 آزمون نرم‌افزاری و مکانیزمی: **PASS**؛
-- 60 کنترل ممیزی علمی: **PASS**؛
-- بازتولید قطعی استنباط در سه process مستقل: **PASS**.
-
-## اصلاحات بنیادی
-
-### 1. POMDP یکپارچه
-
-مدل به‌صورت خانواده `M_θ` با θ=(scale, scenario family) بازتعریف شد. برنامه arrivals آینده حذف و arrivals در هر epoch از kernel نمونه‌برداری می‌شوند. shock parameters و failure events باقی‌مانده در latent state قرار گرفتند. belief و history از physical state جدا شدند و scenario label از observation حذف شد.
-
-### 2. Static→Online واقعاً matched شد
-
-در هر خانواده و مقیاس، static_matched و online دقیقاً scorer، anchor، information boundary و tie-breaking یکسان دارند. تنها تفاوت این است که static_matched provider rows را در اولین تصمیم freeze می‌کند و online از وضعیت جاری استفاده می‌کند. benchmarkهای ایستای ظرفیت‌محور در مجموعه‌ای جداگانه حفظ شدند.
-
-### 3. ظرفیت الاستیک به سه مکانیزم تفکیک شد
-
-- overflow-only: فقط کار جدید و تخصیص‌نیافته؛
-- transfer-only: فقط کار قبلاً تخصیص‌یافته یا آزادشده پس از failure؛
-- combined: هر دو نوع استفاده.
-
-در داده‌ها، overflow-only دقیقاً صفر transfer و transfer-only دقیقاً صفر initial assignment داشت. Combined در خانواده‌های مختلف ترکیب متفاوتی از این دو نقش داشت.
-
-### 4. configuration مؤثر
-
-جدول configuration مستقیماً از taskهای اجراشده و config استخراج شد. review mode واقعی `shared_periodic`، سه تصمیم در هر epoch، model mismatch برابر 0.1 و مقادیر مؤثر backup به‌طور صریح ثبت شدند.
-
-## نتایج اصلی
-
-### Static-matched → Online
-
-در هر سه controller family، online برای هر چهار endpoint جهت مطلوب و Holm-adjusted significance داشت. دامنه اثرها:
-
-- هزینه هر واحد کار تکمیل‌شده: از **−0.3361 تا −0.0908**؛
-- completion: از **+0.0334 تا +0.1719**؛
-- horizon-censored tardiness: از **−26.54 تا −8.83**؛
-- on-time fulfillment: از **+0.3383 تا +0.5324**.
-
-این نتیجه به matched frozen-provider-measurement comparison محدود است و نباید با benchmark ایستای بهینه یا ارزش عمومی معماری یکسان تلقی شود.
-
-### Online → Failure-triggered
-
-در هر سه خانواده completion کاهش یافت، در دامنه **−0.0282 تا −0.0245**، و tardiness افزایش یافت، در دامنه **+0.481 تا +1.142**. اثر هزینه و on-time controller-dependent بود. بنابراین failure-triggered recomposition یک trade-off است، نه بهبود عمومی.
-
-### Proactive
-
-هیچ منفعت controller-consistent تأییدی مشاهده نشد. پایداری جهت اثر میان دو anchor برتر فقط 66.7٪ بود؛ بنابراین این نتیجه باید policy-specific باقی بماند.
-
-### Overflow-only
-
-در هر سه خانواده completion و on-time افزایش و tardiness کاهش یافت؛ اثر هزینه controller-dependent بود. این مکانیزم باید به‌عنوان elastic overflow تفسیر شود.
-
-### Transfer-only
-
-در هر سه خانواده و هر چهار endpoint بهبود معنادار مشاهده شد:
-
-- هزینه هر واحد کار تکمیل‌شده: حدود **−0.0177 تا −0.0144**؛
-- completion: حدود **+0.0495 تا +0.0513**؛
-- tardiness: حدود **−2.55 تا −2.17**؛
-- on-time fulfillment: حدود **+0.0345 تا +0.0641**.
-
-این خالص‌ترین شاهد V20 برای backup به‌عنوان مکانیزم recovery transfer است.
-
-### Combined capacity
-
-completion، tardiness و on-time در هر سه خانواده بهتر شدند، اما هزینه در myopic کاهش، در reliability/slack افزایش و در bounded search تفاوت قطعی نشان نداد. نسبت استفاده اولیه در combined از 49.2٪ در myopic تا 91.0٪ در reliability/slack تغییر کرد؛ بنابراین combined را نباید recovery insurance خالص نامید.
-
-## مرز ادعا
-
-مقاله می‌تواند اثر matched online information timing، trade-off بازترکیب پس از failure، و تفاوت overflow و recovery capacity را گزارش کند. مقاله نباید ادعای optimality، برتری عمومی، ارزش ذاتی اطلاعات یا صرفه‌جویی صنعتی داشته باشد. در چند مدل interaction، مؤلفه random effect به مرز یا پاسخ singular رسید؛ بنابراین ماتریس اثرهای زوجی ۱۲ سلول مبنای اصلی ناهمگنی است و ضرایب مدل interaction فقط مکمل‌اند.
-
-## تصمیم برای مرحله دوم
-
-بازنویسی مقاله باید صرفاً بر اساس فایل‌های V20 انجام شود. هیچ عدد، equation یا configuration نسخه‌های پیشین بدون حضور در source tableهای V20 قابل استفاده نیست.
-'''
-(REP/'STAGE1_V20_FINAL_REPORT_FA.md').write_text(fa)
 
 # Environment record
 packages={}

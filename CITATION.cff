@@ -10,7 +10,7 @@ authors:
     given-names: "Mohammad Reza"
   - family-names: "Barzinpour"
     given-names: "Farnaz"
-date-released: "2026-08-15"
+repository-code: "https://github.com/saberrrostami/cmfg-runtime-reconfiguration"
 license: MIT
 abstract: "Computational code, episode-level simulation evidence, task definitions, statistical analysis, verification tests, and reproducibility workflows supporting a mechanism-level study of runtime service reconfiguration in cloud manufacturing under failures, demand shocks, partial observability, migration friction, and finite backup capacity."
 keywords:

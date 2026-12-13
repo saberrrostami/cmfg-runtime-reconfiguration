@@ -1,114 +1,69 @@
-# Runtime Service Reconfiguration in Cloud Manufacturing — Reproducibility Repository
+# Runtime service reconfiguration in cloud manufacturing
 
-This repository contains the computational code, executed task definitions, episode-level data, analysis scripts, tests, source tables, and reproducibility workflows supporting the study:
+Saber Rostami, Mohammad Reza Mohammad Aliha, Mohammad Reza Rasouli and Farnaz Barzinpour
 
-**Runtime service reconfiguration in cloud manufacturing: A mechanism-level analysis under resource failures, demand shocks, and partial observability**
+## Check a result
 
-## Authors
-
-- Saber Rostami
-- Mohammad Reza Mohammad Aliha
-- Mohammad Reza Rasouli
-- Farnaz Barzinpour
-
-School of Industrial Engineering, Iran University of Science and Technology (IUST), Tehran, Iran.
-
-## Scope
-
-The repository supports a finite-horizon cloud-manufacturing simulation study with online arrivals, hidden provider condition, failures and repair, noisy/delayed observations, migration friction, finite backup capacity, and matched mechanism comparisons.
-
-The public release is intentionally not assigned a manuscript-style version label. Internal filenames containing `v20` are preserved because they are part of the frozen computational workflow and are referenced by scripts, tests, manifests, and archived outputs. Renaming them would unnecessarily alter the reproducibility package.
-
-## Main evidence
-
-The archive contains:
-
-- 7,560 primary matched holdout runs;
-- 1,080 clearance-horizon diagnostic runs;
-- 840 Transfer-only parameter-sensitivity runs;
-- three controller families;
-- three system scales;
-- four operating scenarios;
-- seven operational configurations.
-
-## Environment
-
-### Conda
+Download the repository as a ZIP and extract it, or clone it with Git. From the repository root, run
 
 ```bash
-conda env create -f environment.yml
-conda activate cmfg-v20-stage1
+python check_results.py --table4
 ```
 
-### Python / pip
+This command uses Python 3.9 or later and its standard library. It verifies the files listed in [the manifest](SHA256_MANIFEST.csv), prints the nine rows of Table 4 and checks selected results against the archived episodes. Run this check before regenerating any files. It does not install software, write output files or run the simulator. Omit `--table4` for the short summary.
+
+For example, the first row compares Transfer-only with Overflow-only under Myopic. The script pairs observations by seed, scale and scenario and averages the differences across 30 seeds and 12 operating conditions. The expected change in completion is **+0.58 percentage points**.
+
+## Find the data
+
+| Result | Data or instructions |
+|---|---|
+| Tables 2 and 3 | [Primary comparisons](results/v20_stage1/confirmatory_matched_inference_v20.csv) and [operating conditions](results/v20_stage1/cell_level_effects_v20.csv) |
+| Table 4 and Table S29 | [Backup comparisons](results/v20_stage1/backup_mode_direct_contrasts_v38.csv) and [matched episodes](data/v20_stage1/CORE_MATCHED.csv) |
+| Additional experiments and sensitivity analyses | [Guide to the supplementary tables](revision/ANALYSIS.md) |
+| Simulator, configuration and tests | [Original study](#original-study) |
+
+Completion and on-time fulfillment appear as fractions in the source files. Table 4 reports differences in percentage points, first mode minus second. The cost measure is in simulation units.
+
+## Original study
+
+The simulation uses three controller families, three system scales and four scenarios. For each family and scale we select the controller parameters before the holdout runs. The primary data contain 7,560 episodes, one for each combination of 30 seeds, 12 operating conditions, three families and seven configurations.
+
+### Data and code
+
+- [Simulation code and configuration](code/cmfg_core_v20/)
+- [Task definitions](tasks_v20/) and [episode data](data/v20_stage1/)
+- [Selection and inference tables](results/v20_stage1/)
+- [Model specification](reports/v20_stage1/REVISED_POMDP_SPECIFICATION_V20.md) and [verification report](reports/v20_stage1/V20_SIMULATOR_VERIFICATION_VALIDATION.md)
+- [Index of source tables](reports/v20_stage1/V20_STAGE2_REWRITE_HANDOFF.md)
+
+The filenames retain the identifiers used by the scripts and the checks listed in Supplementary Table S20. In the source data, `static_matched` means that measurements are held at their first observed values. The engineered Equal-share benchmark has its own data. Backup modes are coded as `backup_overflow`, `backup_transfer` and `backup_combined`.
+
+## Repeat the analyses
+
+Use a **working copy** of this folder. The scripts write to the same locations as the stored results. The archived [environment](RUN_ENVIRONMENT_V20.json) used Python 3.13.5. From this folder, install the pinned packages in a virtual environment and run the checks.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
 python -m pip install -r requirements-lock.txt
+python -m pytest -q
+python audit_v20_stage1.py
 ```
 
-On Windows PowerShell, activate the environment with:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-## Reanalyse the archived outputs
+To rebuild the original statistical results and plots from the saved episodes, run the following in Bash with the environment activated. The second command calculates the direct backup contrasts, the additional uncertainty estimates and the robustness checks.
 
 ```bash
-./reproduce_v20_analysis.sh
+bash reproduce_v20_analysis.sh
+python analyze_v38_revision_hardening.py
 ```
 
-This reruns the statistical analysis, mechanism heterogeneity analysis, sensitivity summaries, deterministic-inference verification, evidence figures, tests, scientific audit, and manifest generation using the archived episode-level outputs.
+The plotting script writes both PNG and PDF versions. For the later experiments, use the [supplementary analysis guide](revision/ANALYSIS.md).
 
-On Windows, run the shell script through Git Bash or WSL.
+## Start from a fresh simulation
 
-## Full fresh regeneration
+Use a separate, disposable copy. The full script **deletes and rebuilds** the task, data, result, figure and report directories in its working tree. In the copy, run `V20_WORKERS=5 bash regenerate_v20_full.sh`. Run `python analyze_v38_revision_hardening.py` afterwards for the additional contrasts. Runtime measurements will depend on the machine.
 
-```bash
-V20_WORKERS=5 ./regenerate_v20_full.sh
-```
+## Citation and licenses
 
-The full workflow regenerates planning/validation tasks, anchor selection, the primary matched holdout, engineered static benchmarks, information and robustness studies, selection sensitivity, controller latency, and the two secondary diagnostics.
+The [original study archive](https://doi.org/10.5281/zenodo.21945059) contains the runs that underlie the primary comparisons. The [additional experiments](revision/ANALYSIS.md) and the [direct comparisons of the three backup modes](results/v20_stage1/backup_mode_direct_contrasts_v38.csv) accompany the revised manuscript.
 
-## Repository structure
-
-- `code/cmfg_core_v20/` — simulator, controllers, information-boundary logic, configuration
-- `data/v20_stage1/` — episode-level executed outputs
-- `tasks_v20/` — executed task definitions
-- `results/v20_stage1/` — analysis tables and structured outputs
-- `figures/v20_stage1/` — generated evidence figures
-- `reports/v20_stage1/` — model specification, validation, effective configuration, and reproducibility documentation
-- `tests/` — simulator and analysis validation tests
-- `reproduce_v20_analysis.sh` — archived-output reanalysis workflow
-- `regenerate_v20_full.sh` — complete fresh-regeneration workflow
-- `requirements.txt`, `requirements-lock.txt`, `environment.yml` — software environment
-- `CITATION.cff` — citation metadata
-- `SHA256_MANIFEST.csv` — file integrity hashes
-
-## Mechanism definitions
-
-- `static_matched`: same controller and anchor as Online, but provider measurements from the first decision epoch are reused
-- `online_assignment`: current provider measurements, without transfer permission
-- `failure_recomposition`: failure-triggered transfer
-- `proactive_recomposition`: periodic proactive review
-- `backup_overflow`: finite backup for never-assigned work
-- `backup_transfer`: finite backup for previously assigned or failure-released work
-- `backup_combined`: both backup uses
-
-## Reproducibility note
-
-The scientific manuscript uses reader-facing configuration names such as Static-matched, Online, Failure-triggered, Proactive, Overflow-only, Transfer-only, and Combined. The code retains the corresponding internal identifiers used during execution. The archived outputs and scripts are frozen so that reported results can be regenerated without reinterpretation or retuning.
-
-## Licensing
-
-- **Code:** MIT License (`LICENSE` and `LICENSE-CODE`)
-- **Data and non-code evidence:** Creative Commons Attribution 4.0 International (`LICENSE-DATA`)
-
-## Persistent identifier
-
-After the Zenodo record is published, add the final DOI here and in the manuscript Data Availability / Code Availability statements.
-
-**Zenodo DOI:** _to be added after deposit_
+[Code license (MIT)](LICENSE-CODE) · [Data license (CC BY 4.0)](LICENSE-DATA) · [Citation](CITATION.cff)

@@ -1,0 +1,6 @@
+regime,family,seed,capacity_multiplier,metric,standard,zero
+demand_shock,bounded_assignment_search,20309,1.0,cost_per_completed_work_unit,1.8047041919912408,1.8072507471423496
+demand_shock,bounded_assignment_search,20309,1.0,remaining_work,77.13284167104995,78.02769072310805
+demand_shock,bounded_assignment_search,20309,1.0,total_cost,321.10495162107986,321.5580516206399
+compound,bounded_assignment_search,20353,1.0,cost_per_completed_work_unit,1.007078227055311,1.0084774577150981
+compound,bounded_assignment_search,20353,1.0,total_cost,373.8748299649688,374.3942902322604

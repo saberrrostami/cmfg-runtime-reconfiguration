@@ -24,7 +24,7 @@ Statistical RNG seeds are derived from SHA-256 labels. The deterministic-check w
 
 ## Computational scope
 
-The archived evidence contains 20,204 episode rows across planning, validation, primary holdout, engineered benchmarks, information, robustness, selection sensitivity and latency tasks. The primary matched holdout contains 7,560 rows.
+The archived evidence contains 20,204 episode rows across planning, validation, primary holdout, engineered benchmarks, information, robustness, selection sensitivity and latency tasks. The two additional sensitivity datasets contain 1,080 clearance runs and 840 Transfer-only runs. The 14 episode files together contain 22,124 rows, including 7,560 primary matched holdout episodes.
 
 ## Manifest rule
 

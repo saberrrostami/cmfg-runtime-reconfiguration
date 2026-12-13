@@ -1,0 +1,17 @@
+comparison,policy_A,policy_B,scale,scenario,endpoint,n,effect,ci_low,ci_high,ci_method
+Online - Failure-triggered,online_assignment,failure_recomposition,small,demand_shock,completion_fraction,30,-0.1338968419003031,-0.1763604692215252,-0.0974747372305154,BCa
+Online - Failure-triggered,online_assignment,failure_recomposition,small,demand_shock,horizon_censored_all_order_tardiness,30,4.50043385265297,3.1008238661434495,6.481906965448875,BCa
+Online - Failure-triggered,online_assignment,failure_recomposition,small,compound,completion_fraction,30,-0.15833153024933613,-0.1960440011035121,-0.12085005314746294,BCa
+Online - Failure-triggered,online_assignment,failure_recomposition,small,compound,horizon_censored_all_order_tardiness,30,4.751166377554227,3.392785144461855,6.061080869324834,BCa
+Online - Failure-triggered,online_assignment,failure_recomposition,large,demand_shock,completion_fraction,30,0.0,0.0,0.0,deterministic
+Online - Failure-triggered,online_assignment,failure_recomposition,large,demand_shock,horizon_censored_all_order_tardiness,30,-0.5062914080789142,-0.7769301810647564,-0.32282036266971076,BCa
+Online - Failure-triggered,online_assignment,failure_recomposition,large,compound,completion_fraction,30,0.0,0.0,0.0,deterministic
+Online - Failure-triggered,online_assignment,failure_recomposition,large,compound,horizon_censored_all_order_tardiness,30,-0.6353107388236329,-0.969906500083765,-0.40185259482900737,BCa
+Proactive - Transfer-only,proactive_recomposition,backup_transfer,small,demand_shock,completion_fraction,30,0.26563409863367926,0.20821874141060775,0.3200956989205164,BCa
+Proactive - Transfer-only,proactive_recomposition,backup_transfer,small,demand_shock,horizon_censored_all_order_tardiness,30,-10.431978022378408,-13.190070313744226,-8.302756240923586,BCa
+Proactive - Transfer-only,proactive_recomposition,backup_transfer,small,compound,completion_fraction,30,0.3087265028974132,0.24684228484122792,0.3631357797043909,BCa
+Proactive - Transfer-only,proactive_recomposition,backup_transfer,small,compound,horizon_censored_all_order_tardiness,30,-12.40334881137065,-14.863959724003342,-10.054278099785932,BCa
+Proactive - Transfer-only,proactive_recomposition,backup_transfer,large,demand_shock,completion_fraction,30,0.0,0.0,0.0,deterministic
+Proactive - Transfer-only,proactive_recomposition,backup_transfer,large,demand_shock,horizon_censored_all_order_tardiness,30,-0.0790892203805033,-0.1858867028746206,-0.032811488557910856,BCa
+Proactive - Transfer-only,proactive_recomposition,backup_transfer,large,compound,completion_fraction,30,0.0,0.0,0.0,deterministic
+Proactive - Transfer-only,proactive_recomposition,backup_transfer,large,compound,horizon_censored_all_order_tardiness,30,-0.1850559517806883,-0.3693365809678242,-0.0821873880196198,BCa

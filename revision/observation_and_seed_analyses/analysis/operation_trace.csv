@@ -1,0 +1,3 @@
+configuration,destination,deferred,assignment_event,work_when_released,work_when_assigned,repeated_work
+online_assignment,A,1,same_provider_return,3.0,3.0,0.0
+failure_recomposition,B,0,failure_provider_switch,3.0,3.59,0.24

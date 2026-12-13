@@ -1,0 +1,4 @@
+dataset,rows,distinct_task_hashes,master_seed_min,master_seed_max,master_seeds,origin,design
+ROBUSTNESS,560,560,20849,20947,20849 20857 20873 20887 20897 20903 20921 20929 20939 20947,fresh_v20_regeneration,8 stress points × 7 policies × 1 family × 10 robustness seeds
+TRANSFER_SENSITIVITY,840,840,20849,20947,20849 20857 20873 20887 20897 20903 20921 20929 20939 20947,fresh_v20_regeneration,7 settings × 4 focal conditions × 3 families × 10 robustness seeds
+CLEARANCE_SENSITIVITY,1080,1080,20213,20309,20213 20219 20231 20233 20249 20261 20269 20287 20297 20309,fresh_v20_regeneration,3 horizons × 4 focal conditions × 3 policies × 3 families × 10 primary holdout seeds
